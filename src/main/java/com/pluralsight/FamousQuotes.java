@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class FamousQuotes {
     public static void main(String[] args) {
 
-        // Array of 10 favorite quotes
+        // Step 1: Create an array of 10 favorite quotes
         String[] favQuotes = {
                 "“Do or do not. There is no try.” — Yoda (Star Wars)",
                 "“The most effective way to do it is to do it.” — Amelia Earhart",
@@ -19,19 +19,24 @@ public class FamousQuotes {
                 "“What you get by achieving your goals is not as important as what you become by achieving your goals.” — Zig Ziglar"
         };
 
-        // user input
         Scanner quoteScanner = new Scanner(System.in);
-        System.out.print("Select a number between 1 and 10: ");
-        int choice = quoteScanner.nextInt();
 
-        // Validate input and display the selected quote
-        if (choice >= 1 && choice <= 10) {
-            System.out.println("Here’s your quote:");
-            System.out.println(favQuotes[choice - 1]);
-        } else {
-            System.out.println("Invalid number! Please run the program again and select between 1 and 10.");
+        try {
+            // Ger user input
+            System.out.print("Select a number between 1 and 10: ");
+            int choice = quoteScanner.nextInt();
+
+            //See if the number is valid
+            if (choice >= 1 && choice <= 10) {
+                System.out.println("\nHere’s your quote:");
+                System.out.println(favQuotes[choice - 1]);
+            } else {
+                System.out.println("Invalid number! Please run the program again and select between 1 and 10.");
+            }
+
+        } catch (Exception e) {
+            // In case of string input
+            System.out.println("Oops! That’s not a valid number. Please run the program again and enter a number between 1 and 10.");
         }
-
-        quoteScanner.close();
     }
 }
